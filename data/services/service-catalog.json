@@ -1,0 +1,220 @@
+{
+  "catalog_version": "2.1",
+  "last_updated": "2024-11-01T00:00:00Z",
+  "services": [
+    {
+      "service_type": "internet",
+      "service_code": "INT",
+      "name": "Business Internet Access",
+      "description": "Dedicated internet access with static IPv4/IPv6 addresses. Symmetric bandwidth with guaranteed throughput.",
+      "available_bandwidths": ["100Mbps", "500Mbps", "1Gbps", "10Gbps"],
+      "sla_options": ["bronze", "silver", "gold", "platinum"],
+      "typical_equipment": ["edge-router", "aggregation-switch"],
+      "pricing_model": "bandwidth-based",
+      "setup_time_days": 14,
+      "contract_minimum_months": 12,
+      "features": [
+        "Static IP addresses",
+        "DDoS protection (optional)",
+        "BGP peering (1Gbps+)",
+        "IPv6 native support",
+        "24/7 NOC monitoring"
+      ]
+    },
+    {
+      "service_type": "mpls",
+      "service_code": "MPLS",
+      "name": "MPLS VPN",
+      "description": "Private network connectivity between multiple sites using MPLS Layer 3 VPN technology. Secure, reliable, and scalable.",
+      "available_bandwidths": ["10Mbps", "50Mbps", "100Mbps", "500Mbps", "1Gbps", "10Gbps"],
+      "sla_options": ["gold", "platinum"],
+      "typical_equipment": ["core-router", "edge-router", "cpe-router"],
+      "pricing_model": "site-plus-bandwidth",
+      "setup_time_days": 21,
+      "contract_minimum_months": 24,
+      "features": [
+        "Any-to-any connectivity",
+        "QoS traffic prioritization",
+        "Route reflection",
+        "CoS marking support",
+        "Managed CPE option",
+        "Cloud on-ramp capability"
+      ]
+    },
+    {
+      "service_type": "dark-fiber",
+      "service_code": "DF",
+      "name": "Dark Fiber",
+      "description": "Unlit fiber optic cable leased to customers for their own transmission equipment. Maximum flexibility and capacity.",
+      "available_bandwidths": ["Customer equipment dependent"],
+      "sla_options": ["silver", "gold", "platinum"],
+      "typical_equipment": ["fiber-strand"],
+      "pricing_model": "per-strand-per-kilometer",
+      "setup_time_days": 45,
+      "contract_minimum_months": 36,
+      "features": [
+        "Single or multiple fiber strands",
+        "Point-to-point or ring topology",
+        "Customer manages transmission",
+        "Redundant path options",
+        "24/7 fiber monitoring"
+      ]
+    },
+    {
+      "service_type": "mobile-data",
+      "service_code": "MBL",
+      "name": "Mobile Data Services",
+      "description": "LTE mobile data connectivity for enterprise IoT, M2M, and mobile workforce. Includes VoLTE and VoWiFi.",
+      "available_bandwidths": ["Standard LTE speed"],
+      "sla_options": ["bronze", "silver", "gold"],
+      "typical_equipment": ["epc", "rbs", "ims"],
+      "pricing_model": "per-device-plus-data",
+      "setup_time_days": 7,
+      "contract_minimum_months": 12,
+      "features": [
+        "Nationwide coverage",
+        "Static IP for IoT devices",
+        "Private APN option",
+        "eSIM support",
+        "Data pooling",
+        "Priority network access (gold)"
+      ]
+    },
+    {
+      "service_type": "cloud-connect",
+      "service_code": "CLD",
+      "name": "Cloud Connectivity",
+      "description": "Direct, private connectivity to major cloud providers (AWS, Azure, GCP). Low latency, high bandwidth, secure.",
+      "available_bandwidths": ["100Mbps", "500Mbps", "1Gbps", "10Gbps"],
+      "sla_options": ["gold", "platinum"],
+      "typical_equipment": ["core-router", "edge-router"],
+      "pricing_model": "bandwidth-plus-provider",
+      "setup_time_days": 21,
+      "contract_minimum_months": 12,
+      "features": [
+        "Direct peering with cloud providers",
+        "Multiple cloud regions",
+        "Private virtual interface",
+        "BGP routing",
+        "Redundant connections available",
+        "Managed service option"
+      ]
+    },
+    {
+      "service_type": "wholesale-transit",
+      "service_code": "WHL",
+      "name": "Wholesale IP Transit",
+      "description": "Bulk internet transit for ISPs, content providers, and large enterprises. Volume discounts available.",
+      "available_bandwidths": ["1Gbps", "10Gbps", "100Gbps"],
+      "sla_options": ["silver", "gold"],
+      "typical_equipment": ["core-router"],
+      "pricing_model": "committed-95th-percentile",
+      "setup_time_days": 30,
+      "contract_minimum_months": 24,
+      "features": [
+        "Multiple peering locations",
+        "BGP full tables or default route",
+        "DDoS mitigation included",
+        "Burstable bandwidth",
+        "Dedicated account manager",
+        "Network analytics portal"
+      ]
+    },
+    {
+      "service_type": "ethernet-private-line",
+      "service_code": "EPL",
+      "name": "Ethernet Private Line",
+      "description": "Point-to-point dedicated Ethernet connection. Layer 2 transparency with guaranteed bandwidth.",
+      "available_bandwidths": ["100Mbps", "1Gbps", "10Gbps"],
+      "sla_options": ["gold", "platinum"],
+      "typical_equipment": ["edge-router", "transport-node", "aggregation-switch"],
+      "pricing_model": "bandwidth-plus-distance",
+      "setup_time_days": 28,
+      "contract_minimum_months": 24,
+      "features": [
+        "Layer 2 point-to-point",
+        "Low latency (<5ms typical)",
+        "Jumbo frames support",
+        "Symmetric bandwidth",
+        "Diverse routing available",
+        "Carrier Ethernet 2.0 certified"
+      ]
+    },
+    {
+      "service_type": "managed-security",
+      "service_code": "SEC",
+      "name": "Managed Security Services",
+      "description": "Managed firewall, DDoS protection, and security monitoring. 24/7 SOC included.",
+      "available_bandwidths": ["Depends on base service"],
+      "sla_options": ["gold", "platinum"],
+      "typical_equipment": ["edge-router", "firewall-appliance"],
+      "pricing_model": "tiered-service-level",
+      "setup_time_days": 14,
+      "contract_minimum_months": 12,
+      "features": [
+        "Next-gen firewall",
+        "IPS/IDS monitoring",
+        "DDoS mitigation up to 10Gbps",
+        "24/7 SOC monitoring",
+        "Threat intelligence feeds",
+        "Monthly security reports",
+        "Incident response team"
+      ]
+    }
+  ],
+  "sla_definitions": {
+    "platinum": {
+      "uptime_guarantee": "99.95%",
+      "response_time_minutes": 15,
+      "resolution_priority": "P1",
+      "support_hours": "24/7/365",
+      "dedicated_account_manager": true,
+      "proactive_monitoring": true,
+      "maintenance_notification_hours": 168,
+      "penalty_per_hour_sek": 50000,
+      "credits_for_downtime": true
+    },
+    "gold": {
+      "uptime_guarantee": "99.9%",
+      "response_time_minutes": 60,
+      "resolution_priority": "P2",
+      "support_hours": "24/7/365",
+      "dedicated_account_manager": true,
+      "proactive_monitoring": true,
+      "maintenance_notification_hours": 72,
+      "penalty_per_hour_sek": 10000,
+      "credits_for_downtime": true
+    },
+    "silver": {
+      "uptime_guarantee": "99.5%",
+      "response_time_minutes": 240,
+      "resolution_priority": "P3",
+      "support_hours": "24/7/365",
+      "dedicated_account_manager": false,
+      "proactive_monitoring": false,
+      "maintenance_notification_hours": 48,
+      "penalty_per_hour_sek": 2000,
+      "credits_for_downtime": true
+    },
+    "bronze": {
+      "uptime_guarantee": "99.0%",
+      "response_time_minutes": 480,
+      "resolution_priority": "P4",
+      "support_hours": "Business hours",
+      "dedicated_account_manager": false,
+      "proactive_monitoring": false,
+      "maintenance_notification_hours": 24,
+      "penalty_per_hour_sek": 0,
+      "credits_for_downtime": false
+    }
+  },
+  "general_terms": {
+    "currencies": ["SEK"],
+    "billing_cycles": ["Monthly", "Quarterly", "Annually"],
+    "payment_terms_days": 30,
+    "early_termination_fee": "Remaining contract value",
+    "service_change_notice_days": 30,
+    "bandwidth_upgrade_time_days": 7,
+    "bandwidth_downgrade_notice_days": 90
+  }
+}

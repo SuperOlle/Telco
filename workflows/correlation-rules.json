@@ -1,0 +1,282 @@
+{
+  "correlation_rules_version": "1.0",
+  "last_updated": "2024-11-12T12:00:00Z",
+  "rules": [
+    {
+      "rule_id": "CORR-001",
+      "rule_name": "Parent Device Failure - Suppress Child Alarms",
+      "description": "When a parent device fails, automatically suppress all alarms from downstream child devices to avoid alarm storm and focus troubleshooting on root cause.",
+      "priority": 1,
+      "conditions": {
+        "parent_device_down": true,
+        "time_window_seconds": 300,
+        "check_topology": true
+      },
+      "actions": {
+        "suppress_child_alarms": true,
+        "create_parent_incident_only": true,
+        "add_note_to_children": "Child alarm suppressed - parent device failure is root cause. See incident [parent_incident_id]",
+        "notify_noc": "Cascading failure detected. Focus on parent device: [parent_hostname]"
+      },
+      "examples": [
+        "Aggregation switch down → Edge routers show interface down",
+        "Core router down → All downstream devices unreachable",
+        "Transport node down → Entire site isolated"
+      ]
+    },
+    {
+      "rule_id": "CORR-002",
+      "rule_name": "Chronic Issue Detection - Historical Pattern Match",
+      "description": "Automatically flag incidents that match patterns from historical data. If same equipment has similar fault 3+ times in 180 days, escalate as chronic issue requiring permanent solution.",
+      "priority": 2,
+      "conditions": {
+        "same_equipment": true,
+        "same_fault_type": true,
+        "occurrences_threshold": 3,
+        "time_window_days": 180,
+        "similarity_match": "fault_description keywords: memory|CPU|reboot|performance"
+      },
+      "actions": {
+        "add_tag": "chronic-issue",
+        "link_historical_incidents": true,
+        "escalate_to_vendor": true,
+        "notify_noc_manager": true,
+        "suggest_runbook": "Chronic issue management - permanent fix required",
+        "add_note": "WARNING: This is occurrence #[count] of this issue. Previous incidents: [incident_ids]. Temporary fixes (reboot) are NOT sufficient. Vendor escalation and permanent solution required."
+      },
+      "examples": [
+        "Malmö edge router memory leak - 4 occurrences → Software upgrade required",
+        "RBS power failures - 3 occurrences → Generator installation needed",
+        "Microwave link degradation - 3 occurrences → Antenna realignment required"
+      ]
+    },
+    {
+      "rule_id": "CORR-003",
+      "rule_name": "Location-Based Customer Complaint Correlation",
+      "description": "Multiple customer complaints from same geographic area within short time window likely indicate equipment serving that location has failed. Proactively investigate serving equipment.",
+      "priority": 3,
+      "conditions": {
+        "complaint_type": "customer-complaint",
+        "complaint_count_minimum": 3,
+        "same_location_radius_km": 2,
+        "time_window_minutes": 60
+      },
+      "actions": {
+        "create_investigation_incident": true,
+        "identify_serving_equipment": true,
+        "check_nearby_equipment_alarms": true,
+        "notify_field_team": true,
+        "add_note": "CORRELATION: [count] customer complaints from [location] area detected. Likely serving equipment issue: [equipment_hostname]. Initiating proactive investigation."
+      },
+      "equipment_identification": {
+        "check_service_mappings": true,
+        "identify_common_equipment": true,
+        "priority_check": ["rbs", "edge-router", "transport"]
+      },
+      "examples": [
+        "3 mobile complaints from Hisingen → Check gbg-rbs-site31",
+        "Multiple internet complaints from Södermalm → Check sthlm-rbs-site23 or serving edge router"
+      ]
+    },
+    {
+      "rule_id": "CORR-004",
+      "rule_name": "SLA-Based Automatic Escalation",
+      "description": "Automatically escalate incidents based on affected customer SLA tier and time elapsed. Ensures SLA commitments are met.",
+      "priority": 1,
+      "conditions": {
+        "check_customer_sla": true,
+        "check_incident_age": true
+      },
+      "escalation_triggers": [
+        {
+          "sla_tier": "platinum",
+          "time_threshold_minutes": 15,
+          "action": "immediate_escalation",
+          "notify": ["noc-manager", "account-manager"],
+          "message": "CRITICAL: Platinum SLA customer [customer_name] affected >15 minutes. SLA breach occurring. Financial penalty: 50,000 SEK/hour"
+        },
+        {
+          "sla_tier": "gold",
+          "time_threshold_minutes": 60,
+          "action": "escalate_to_l2",
+          "notify": ["noc-senior"],
+          "message": "Gold SLA customer [customer_name] affected >1 hour. SLA at risk. Escalate resolution efforts."
+        },
+        {
+          "sla_tier": "silver",
+          "time_threshold_minutes": 240,
+          "action": "review_progress",
+          "notify": ["noc-team"],
+          "message": "Silver SLA customer affected >4 hours. Review resolution progress."
+        }
+      ],
+      "actions": {
+        "auto_escalate": true,
+        "calculate_penalty": true,
+        "notify_account_manager": "if SLA breach occurring",
+        "increase_update_frequency": true
+      }
+    },
+    {
+      "rule_id": "CORR-005",
+      "rule_name": "Redundancy Failure Detection",
+      "description": "Detect when both primary and backup paths/devices are affected, indicating complete loss of redundancy and critical situation.",
+      "priority": 1,
+      "conditions": {
+        "check_redundancy_groups": true,
+        "both_devices_affected": true,
+        "time_window_minutes": 30
+      },
+      "actions": {
+        "severity_upgrade": "critical",
+        "immediate_escalation": true,
+        "notify_noc_manager": true,
+        "add_note": "CRITICAL: Complete redundancy loss detected. Both [primary] and [secondary] affected. No failover available.",
+        "dispatch_field_team": "emergency",
+        "customer_notification": "immediate"
+      },
+      "examples": [
+        "Both core routers down simultaneously",
+        "Primary fiber and backup microwave both failed",
+        "Both edge routers at POP unreachable"
+      ]
+    },
+    {
+      "rule_id": "CORR-006",
+      "rule_name": "EPC Failure - Mobile Network Wide Impact",
+      "description": "EPC node failure affects all mobile services. Automatically suppress all RBS alarms and focus on EPC recovery.",
+      "priority": 1,
+      "conditions": {
+        "equipment_type": "epc",
+        "device_down": true
+      },
+      "actions": {
+        "suppress_all_rbs_alarms": true,
+        "severity": "critical",
+        "immediate_vendor_escalation": "Ericsson Sev 1",
+        "notify": ["noc-manager", "mobile-planning"],
+        "add_note": "EPC failure detected. All mobile data services affected. All RBS S1 interface alarms suppressed - focus on EPC recovery.",
+        "customer_communication": "mass-notification-mobile-customers"
+      }
+    },
+    {
+      "rule_id": "CORR-007",
+      "rule_name": "Multiple Customers Same Equipment",
+      "description": "When single equipment failure affects multiple customers, automatically calculate total impact and escalate based on cumulative SLA.",
+      "priority": 2,
+      "conditions": {
+        "single_equipment_failure": true,
+        "multiple_customers_affected": true,
+        "customer_count_minimum": 3
+      },
+      "actions": {
+        "calculate_total_customer_impact": true,
+        "sum_sla_penalties": true,
+        "prioritize_by_highest_sla": true,
+        "escalate_if_platinum_included": true,
+        "add_note": "Multi-customer impact: [count] customers affected. SLA tiers: [list]. Highest tier: [platinum/gold]. Total estimated penalty: [amount] SEK/hour",
+        "coordinate_communications": "Send updates to all affected customers"
+      }
+    },
+    {
+      "rule_id": "CORR-008",
+      "rule_name": "Transport Ring Failure",
+      "description": "Transport ring failure isolates entire region. Check backup paths and calculate regional impact.",
+      "priority": 1,
+      "conditions": {
+        "equipment_type": "transport",
+        "ring_topology": true,
+        "complete_link_failure": true
+      },
+      "actions": {
+        "identify_affected_region": true,
+        "check_backup_transport": true,
+        "calculate_regional_customer_impact": true,
+        "assess_microwave_capacity": "If fiber primary failed",
+        "emergency_fiber_repair": "If no adequate backup",
+        "add_note": "Transport ring failure - Region [name] at risk. Backup path status: [active/degraded/unavailable]. Estimated customer impact: [count]"
+      }
+    },
+    {
+      "rule_id": "CORR-009",
+      "rule_name": "Preventive Maintenance Alert",
+      "description": "Proactive detection of equipment trending toward failure. Schedule preventive maintenance before customer impact occurs.",
+      "priority": 3,
+      "conditions": {
+        "performance_degradation_trend": true,
+        "no_customer_impact_yet": true,
+        "threshold_approaching": ">80% of failure threshold"
+      },
+      "actions": {
+        "severity": "medium",
+        "schedule_maintenance": true,
+        "check_spare_parts": true,
+        "add_note": "Proactive alert: [equipment] showing degradation trend. No customer impact yet. Recommend preventive maintenance during next window to avoid failure.",
+        "suggest_runbook": "Preventive maintenance procedures",
+        "notify_planning": "For capacity or upgrade planning"
+      },
+      "examples": [
+        "Memory utilization trending upward - schedule upgrade before leak causes outage",
+        "Optical power degrading - replace transceiver before complete failure",
+        "CPU load increasing - plan capacity upgrade"
+      ]
+    },
+    {
+      "rule_id": "CORR-010",
+      "rule_name": "Weather-Related Pattern Detection",
+      "description": "Detect patterns of failures during adverse weather conditions, especially for microwave and outdoor equipment.",
+      "priority": 4,
+      "conditions": {
+        "equipment_type": ["transport-microwave", "rbs"],
+        "outdoor_equipment": true,
+        "check_weather_api": "if available",
+        "degradation_during_rain": true
+      },
+      "actions": {
+        "add_note": "Weather-related degradation detected. Microwave link performance typical for rain conditions. Monitor for recovery when weather clears.",
+        "set_expected_recovery": "When weather improves",
+        "do_not_dispatch": "Unless equipment failure confirmed",
+        "historical_reference": "Check previous weather events on this link"
+      },
+      "examples": [
+        "Malmö microwave link degrading during rain (expected behavior)",
+        "RBS power issues during winter storms"
+      ]
+    }
+  ],
+  "correlation_workflow": {
+    "step_1": "Receive alarm or customer complaint",
+    "step_2": "Check for parent device failures (CORR-001)",
+    "step_3": "Query historical incidents for patterns (CORR-002)",
+    "step_4": "Check for multiple complaints same location (CORR-003)",
+    "step_5": "Identify affected customers and check SLA (CORR-004)",
+    "step_6": "Calculate total impact if multiple customers (CORR-007)",
+    "step_7": "Assign incident to appropriate team based on findings",
+    "step_8": "Auto-escalate if thresholds met",
+    "step_9": "Suggest appropriate runbook based on equipment and fault type",
+    "step_10": "Monitor for resolution and update all linked incidents"
+  },
+  "implementation_notes": {
+    "data_sources": [
+      "equipment/topology.json - For parent-child relationships",
+      "incidents/historical/*.json - For pattern detection",
+      "customers/service-mapping.json - For customer impact",
+      "customers/accounts.json - For SLA requirements",
+      "services/impact-matrix.json - For failure impact assessment"
+    ],
+    "automation_capabilities": [
+      "Automatic alarm suppression (cascading failures)",
+      "Historical pattern matching",
+      "SLA-based escalation timers",
+      "Multi-customer impact calculation",
+      "Runbook suggestion based on equipment type and fault",
+      "Geographic correlation of customer complaints"
+    ],
+    "human_in_loop": [
+      "Final escalation decisions for complex scenarios",
+      "Customer communication content (templates provided)",
+      "Site dispatch authorization",
+      "Vendor case opening (automation suggests, human executes)"
+    ]
+  }
+}

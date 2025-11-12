@@ -1,0 +1,411 @@
+{
+  "service_mappings": [
+    {
+      "service_id": "SRV-20001",
+      "service_type": "internet",
+      "customer_id": "CUST-10001",
+      "customer_name": "Västhamnen Företagspark AB",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+        "eq-c1d2e3f4-a5b6-4c1d-8e9f-0a1b2c3d4e5f"
+      ],
+      "primary_site": "LOC-MLM02",
+      "backup_site": null,
+      "activation_date": "2023-01-15T00:00:00Z",
+      "contract_end_date": "2026-01-14T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 5,
+        "packet_loss_percent": 0.01,
+        "bandwidth_utilization_percent": 85
+      }
+    },
+    {
+      "service_id": "SRV-20002",
+      "service_type": "mpls",
+      "customer_id": "CUST-10002",
+      "customer_name": "TechCorp Sweden AB",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-d2e3f4a5-b6c7-4d2e-9f0a-1b2c3d4e5f6a"
+      ],
+      "primary_site": "LOC-STH03",
+      "backup_site": null,
+      "activation_date": "2023-03-20T00:00:00Z",
+      "contract_end_date": "2025-03-19T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 8,
+        "packet_loss_percent": 0.05,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20003",
+      "service_type": "cloud-connect",
+      "customer_id": "CUST-10002",
+      "customer_name": "TechCorp Sweden AB",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d"
+      ],
+      "primary_site": "LOC-STH03",
+      "backup_site": null,
+      "activation_date": "2023-03-20T00:00:00Z",
+      "contract_end_date": "2025-03-19T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 5,
+        "packet_loss_percent": 0.01,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20004",
+      "service_type": "internet",
+      "customer_id": "CUST-10003",
+      "customer_name": "Svenska Financial Group",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b"
+      ],
+      "primary_site": "LOC-STH01",
+      "backup_site": "LOC-ORE01",
+      "activation_date": "2022-06-01T00:00:00Z",
+      "contract_end_date": "2025-05-31T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 3,
+        "packet_loss_percent": 0.001,
+        "bandwidth_utilization_percent": 90
+      }
+    },
+    {
+      "service_id": "SRV-20005",
+      "service_type": "managed-security",
+      "customer_id": "CUST-10003",
+      "customer_name": "Svenska Financial Group",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b"
+      ],
+      "primary_site": "LOC-STH01",
+      "backup_site": null,
+      "activation_date": "2022-06-01T00:00:00Z",
+      "contract_end_date": "2025-05-31T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 5,
+        "packet_loss_percent": 0.001,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20006",
+      "service_type": "mpls",
+      "customer_id": "CUST-10004",
+      "customer_name": "Nordisk Logistik AB",
+      "bandwidth": "1Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e"
+      ],
+      "primary_site": "LOC-GBG01",
+      "backup_site": null,
+      "activation_date": "2023-05-10T00:00:00Z",
+      "contract_end_date": "2025-05-09T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 10,
+        "packet_loss_percent": 0.1,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20007",
+      "service_type": "mobile-data",
+      "customer_id": "CUST-10004",
+      "customer_name": "Nordisk Logistik AB",
+      "bandwidth": "Standard LTE",
+      "equipment_path": [
+        "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+        "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e"
+      ],
+      "primary_site": "LOC-GBG02",
+      "backup_site": null,
+      "activation_date": "2023-05-10T00:00:00Z",
+      "contract_end_date": "2025-05-09T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 50,
+        "packet_loss_percent": 1.0,
+        "bandwidth_utilization_percent": 70
+      }
+    },
+    {
+      "service_id": "SRV-20008",
+      "service_type": "cloud-connect",
+      "customer_id": "CUST-10005",
+      "customer_name": "MedTech Solutions Stockholm",
+      "bandwidth": "1Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d"
+      ],
+      "primary_site": "LOC-STH01",
+      "backup_site": null,
+      "activation_date": "2023-07-01T00:00:00Z",
+      "contract_end_date": "2025-06-30T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 8,
+        "packet_loss_percent": 0.1,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20009",
+      "service_type": "managed-security",
+      "customer_id": "CUST-10005",
+      "customer_name": "MedTech Solutions Stockholm",
+      "bandwidth": "1Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d"
+      ],
+      "primary_site": "LOC-STH01",
+      "backup_site": null,
+      "activation_date": "2023-07-01T00:00:00Z",
+      "contract_end_date": "2025-06-30T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 10,
+        "packet_loss_percent": 0.1,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20010",
+      "service_type": "mpls",
+      "customer_id": "CUST-10006",
+      "customer_name": "Snabbköp Retail Chain",
+      "bandwidth": "100Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-d6e7f8a9-b0c1-4d6e-3f4a-5b6c7d8e9f0a"
+      ],
+      "primary_site": "LOC-ORE01",
+      "backup_site": null,
+      "activation_date": "2023-09-15T00:00:00Z",
+      "contract_end_date": "2025-09-14T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 15,
+        "packet_loss_percent": 0.5,
+        "bandwidth_utilization_percent": 80
+      }
+    },
+    {
+      "service_id": "SRV-20011",
+      "service_type": "internet",
+      "customer_id": "CUST-10007",
+      "customer_name": "Malmö University",
+      "bandwidth": "10Gbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b"
+      ],
+      "primary_site": "LOC-MLM01",
+      "backup_site": null,
+      "activation_date": "2022-08-01T00:00:00Z",
+      "contract_end_date": "2025-07-31T23:59:59Z",
+      "monitoring_enabled": true,
+      "thresholds": {
+        "latency_ms": 10,
+        "packet_loss_percent": 0.1,
+        "bandwidth_utilization_percent": 85
+      }
+    },
+    {
+      "service_id": "SRV-20012",
+      "service_type": "internet",
+      "customer_id": "CUST-10008",
+      "customer_name": "Västerås Manufacturing AB",
+      "bandwidth": "100Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-b4c5d6e7-f8a9-4b4c-1d2e-3f4a5b6c7d8e"
+      ],
+      "primary_site": "LOC-VAS01",
+      "backup_site": null,
+      "activation_date": "2023-10-20T00:00:00Z",
+      "contract_end_date": "2024-10-19T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 20,
+        "packet_loss_percent": 1.0,
+        "bandwidth_utilization_percent": 90
+      }
+    },
+    {
+      "service_id": "SRV-20013",
+      "service_type": "internet",
+      "customer_id": "CUST-10009",
+      "customer_name": "Consulting Firm Norr AB",
+      "bandwidth": "100Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c"
+      ],
+      "primary_site": "LOC-UPP01",
+      "backup_site": null,
+      "activation_date": "2024-01-15T00:00:00Z",
+      "contract_end_date": "2025-01-14T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 25,
+        "packet_loss_percent": 1.5,
+        "bandwidth_utilization_percent": 90
+      }
+    },
+    {
+      "service_id": "SRV-20014",
+      "service_type": "internet",
+      "customer_id": "CUST-10010",
+      "customer_name": "Restaurant Group Gott & Blandat",
+      "bandwidth": "50Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e"
+      ],
+      "primary_site": "LOC-GBG01",
+      "backup_site": null,
+      "activation_date": "2023-11-01T00:00:00Z",
+      "contract_end_date": "2024-10-31T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 30,
+        "packet_loss_percent": 2.0,
+        "bandwidth_utilization_percent": 90
+      }
+    },
+    {
+      "service_id": "SRV-20015",
+      "service_type": "internet",
+      "customer_id": "CUST-10011",
+      "customer_name": "Legal Services Uppsala",
+      "bandwidth": "100Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c"
+      ],
+      "primary_site": "LOC-UPP01",
+      "backup_site": null,
+      "activation_date": "2024-02-01T00:00:00Z",
+      "contract_end_date": "2025-01-31T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 25,
+        "packet_loss_percent": 1.5,
+        "bandwidth_utilization_percent": 90
+      }
+    },
+    {
+      "service_id": "SRV-20016",
+      "service_type": "mobile-data",
+      "customer_id": "CUST-10012",
+      "customer_name": "Residential - Södermalm District",
+      "bandwidth": "Standard LTE",
+      "equipment_path": [
+        "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+        "eq-a9b0c1d2-e3f4-4a9b-6c7d-8e9f0a1b2c3d"
+      ],
+      "primary_site": "LOC-STH02",
+      "backup_site": null,
+      "activation_date": "2020-01-01T00:00:00Z",
+      "contract_end_date": "2099-12-31T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 50,
+        "packet_loss_percent": 3.0,
+        "bandwidth_utilization_percent": 95
+      }
+    },
+    {
+      "service_id": "SRV-20017",
+      "service_type": "internet",
+      "customer_id": "CUST-10013",
+      "customer_name": "Residential - Kista Area",
+      "bandwidth": "500Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b"
+      ],
+      "primary_site": "LOC-STH03",
+      "backup_site": null,
+      "activation_date": "2021-06-01T00:00:00Z",
+      "contract_end_date": "2099-12-31T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 30,
+        "packet_loss_percent": 2.0,
+        "bandwidth_utilization_percent": 95
+      }
+    },
+    {
+      "service_id": "SRV-20018",
+      "service_type": "internet",
+      "customer_id": "CUST-10014",
+      "customer_name": "Lilla Caféet & Bokhandel",
+      "bandwidth": "50Mbps",
+      "equipment_path": [
+        "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c"
+      ],
+      "primary_site": "LOC-UPP01",
+      "backup_site": null,
+      "activation_date": "2024-03-15T00:00:00Z",
+      "contract_end_date": "2025-03-14T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 40,
+        "packet_loss_percent": 3.0,
+        "bandwidth_utilization_percent": 95
+      }
+    },
+    {
+      "service_id": "SRV-20019",
+      "service_type": "mobile-data",
+      "customer_id": "CUST-10015",
+      "customer_name": "Residential - Hisingen District",
+      "bandwidth": "Standard LTE",
+      "equipment_path": [
+        "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+        "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e"
+      ],
+      "primary_site": "LOC-GBG02",
+      "backup_site": null,
+      "activation_date": "2022-04-01T00:00:00Z",
+      "contract_end_date": "2099-12-31T23:59:59Z",
+      "monitoring_enabled": false,
+      "thresholds": {
+        "latency_ms": 50,
+        "packet_loss_percent": 3.0,
+        "bandwidth_utilization_percent": 95
+      }
+    }
+  ]
+}
