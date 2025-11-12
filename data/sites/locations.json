@@ -1,0 +1,294 @@
+{
+  "locations": [
+    {
+      "location_id": "LOC-STH01",
+      "site_name": "Stockholm Data Center",
+      "site_type": "datacenter",
+      "address": {
+        "street": "Isafjordsgatan 22",
+        "city": "Stockholm",
+        "postal_code": "164 40",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.3714,
+        "longitude": 17.9993
+      },
+      "access_info": {
+        "requires_escort": true,
+        "access_hours": "24/7",
+        "key_holder": "Equinix Security",
+        "special_instructions": "Must check in at security desk. Two-factor authentication required. Visitor badge mandatory."
+      },
+      "on_site_contact": {
+        "name": "Lars Andersson",
+        "phone": "+46-8-555-1234",
+        "available_hours": "24/7 (on-call rotation)"
+      },
+      "equipment_hosted": [],
+      "power_backup": "Generator + UPS",
+      "remote_hands": "internal"
+    },
+    {
+      "location_id": "LOC-GBG01",
+      "site_name": "Gothenburg Point of Presence",
+      "site_type": "pop",
+      "address": {
+        "street": "Gullbergs Strandgata 36",
+        "city": "Gothenburg",
+        "postal_code": "411 04",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 57.7089,
+        "longitude": 11.9746
+      },
+      "access_info": {
+        "requires_escort": false,
+        "access_hours": "24/7",
+        "key_holder": "Philles Telco",
+        "special_instructions": "Key code: #2845*. Elevator requires access card."
+      },
+      "on_site_contact": {
+        "name": "Karin Svensson",
+        "phone": "+46-31-555-2345",
+        "available_hours": "08:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "UPS only",
+      "remote_hands": "internal"
+    },
+    {
+      "location_id": "LOC-MLM01",
+      "site_name": "Malmö Point of Presence",
+      "site_type": "pop",
+      "address": {
+        "street": "Carlsgatan 12",
+        "city": "Malmö",
+        "postal_code": "211 20",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 55.6049,
+        "longitude": 13.0001
+      },
+      "access_info": {
+        "requires_escort": false,
+        "access_hours": "24/7",
+        "key_holder": "Philles Telco",
+        "special_instructions": "Building code: 1234. Equipment room on floor 3."
+      },
+      "on_site_contact": {
+        "name": "Anders Nilsson",
+        "phone": "+46-40-555-3456",
+        "available_hours": "08:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "UPS only",
+      "remote_hands": "internal"
+    },
+    {
+      "location_id": "LOC-UPP01",
+      "site_name": "Uppsala RBS Site 14",
+      "site_type": "rbs-site",
+      "address": {
+        "street": "Dag Hammarskjölds väg 52",
+        "city": "Uppsala",
+        "postal_code": "752 37",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.8586,
+        "longitude": 17.6389
+      },
+      "access_info": {
+        "requires_escort": false,
+        "access_hours": "24/7",
+        "key_holder": "Site Owner - Uppsala Fastigheter AB",
+        "special_instructions": "Rooftop access. Contact site owner 2 hours in advance. Ladder access only."
+      },
+      "on_site_contact": {
+        "name": "Erik Johansson",
+        "phone": "+46-18-555-4567",
+        "available_hours": "09:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "None",
+      "remote_hands": "vendor"
+    },
+    {
+      "location_id": "LOC-VAS01",
+      "site_name": "Västerås Aggregation Node",
+      "site_type": "pop",
+      "address": {
+        "street": "Sigurdsgatan 7",
+        "city": "Västerås",
+        "postal_code": "722 18",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.6099,
+        "longitude": 16.5448
+      },
+      "access_info": {
+        "requires_escort": true,
+        "access_hours": "06:00-22:00",
+        "key_holder": "Building Management",
+        "special_instructions": "After hours access requires 24h advance notice. Sign in at reception."
+      },
+      "on_site_contact": {
+        "name": "Maria Bergström",
+        "phone": "+46-21-555-5678",
+        "available_hours": "08:00-16:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "UPS only",
+      "remote_hands": "vendor"
+    },
+    {
+      "location_id": "LOC-ORE01",
+      "site_name": "Örebro Edge Node",
+      "site_type": "pop",
+      "address": {
+        "street": "Storgatan 41",
+        "city": "Örebro",
+        "postal_code": "702 11",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.2753,
+        "longitude": 15.2134
+      },
+      "access_info": {
+        "requires_escort": false,
+        "access_hours": "24/7",
+        "key_holder": "Philles Telco",
+        "special_instructions": "Code: 5789. Equipment cage in basement."
+      },
+      "on_site_contact": {
+        "name": "Johan Lindström",
+        "phone": "+46-19-555-6789",
+        "available_hours": "On-call"
+      },
+      "equipment_hosted": [],
+      "power_backup": "Generator + UPS",
+      "remote_hands": "internal"
+    },
+    {
+      "location_id": "LOC-STH02",
+      "site_name": "Stockholm Södermalm RBS Site 23",
+      "site_type": "rbs-site",
+      "address": {
+        "street": "Götgatan 78",
+        "city": "Stockholm",
+        "postal_code": "118 30",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.3127,
+        "longitude": 18.0719
+      },
+      "access_info": {
+        "requires_escort": true,
+        "access_hours": "09:00-17:00 Mon-Fri",
+        "key_holder": "Building Owner",
+        "special_instructions": "Rooftop access requires building manager present. Schedule 48h in advance."
+      },
+      "on_site_contact": {
+        "name": "Per-Erik Holm",
+        "phone": "+46-8-555-7890",
+        "available_hours": "09:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "None",
+      "remote_hands": "vendor"
+    },
+    {
+      "location_id": "LOC-GBG02",
+      "site_name": "Gothenburg Hisingen RBS Site 31",
+      "site_type": "rbs-site",
+      "address": {
+        "street": "Exportgatan 24",
+        "city": "Gothenburg",
+        "postal_code": "422 46",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 57.7347,
+        "longitude": 11.9387
+      },
+      "access_info": {
+        "requires_escort": false,
+        "access_hours": "24/7",
+        "key_holder": "Philles Telco",
+        "special_instructions": "Monopole tower. Standard climbing equipment required. Weather restrictions apply."
+      },
+      "on_site_contact": {
+        "name": "Sven Andersson",
+        "phone": "+46-31-555-8901",
+        "available_hours": "On-call"
+      },
+      "equipment_hosted": [],
+      "power_backup": "UPS only",
+      "remote_hands": "vendor"
+    },
+    {
+      "location_id": "LOC-MLM02",
+      "site_name": "Malmö Västra Hamnen Customer Premise",
+      "site_type": "customer-premise",
+      "address": {
+        "street": "Varvsgatan 15",
+        "city": "Malmö",
+        "postal_code": "211 19",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 55.6127,
+        "longitude": 12.9856
+      },
+      "access_info": {
+        "requires_escort": true,
+        "access_hours": "08:00-18:00 Mon-Fri",
+        "key_holder": "Customer - Västhamnen Företagspark AB",
+        "special_instructions": "Contact customer 24h in advance. Escort required at all times. Equipment in server room floor 2."
+      },
+      "on_site_contact": {
+        "name": "Customer IT Manager",
+        "phone": "+46-40-555-9012",
+        "available_hours": "08:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "Customer managed",
+      "remote_hands": "none"
+    },
+    {
+      "location_id": "LOC-STH03",
+      "site_name": "Stockholm Kista Business Park",
+      "site_type": "customer-premise",
+      "address": {
+        "street": "Kistagången 16",
+        "city": "Stockholm",
+        "postal_code": "164 40",
+        "country": "Sweden"
+      },
+      "coordinates": {
+        "latitude": 59.4034,
+        "longitude": 17.9486
+      },
+      "access_info": {
+        "requires_escort": true,
+        "access_hours": "07:00-19:00 Mon-Fri",
+        "key_holder": "Customer - TechCorp Sweden AB",
+        "special_instructions": "Reception check-in required. Access badge provided by customer. Equipment in datacenter room B3."
+      },
+      "on_site_contact": {
+        "name": "Customer Network Admin",
+        "phone": "+46-8-555-0123",
+        "available_hours": "08:00-17:00 Mon-Fri"
+      },
+      "equipment_hosted": [],
+      "power_backup": "Customer managed",
+      "remote_hands": "none"
+    }
+  ]
+}

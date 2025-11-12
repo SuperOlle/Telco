@@ -1,0 +1,285 @@
+{
+  "active_incidents": [
+    {
+      "incident_id": "INC-2024-00115",
+      "created_at": "2024-11-12T09:15:00Z",
+      "resolved_at": null,
+      "status": "investigating",
+      "incident_type": "alarm",
+      "severity": "medium",
+      "equipment_id": "eq-d6e7f8a9-b0c1-4d6e-3f4a-5b6c7d8e9f0a",
+      "equipment_hostname": "ore-rtr-edge01.philles.net",
+      "location_id": "LOC-ORE01",
+      "customer_impact": {
+        "customers_affected": ["CUST-10006"],
+        "services_down": [],
+        "estimated_users": 12
+      },
+      "fault_description": "Interface Gi0/0/2 down on Örebro edge router. SNMP trap received at 09:15. Single customer affected (Snabbköp Retail).",
+      "root_cause": null,
+      "resolution": null,
+      "assigned_engineer": "Maria Bergström",
+      "escalated": false,
+      "related_incidents": [],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T09:15:00Z",
+          "status": "open",
+          "note": "Alarm received. Interface Gi0/0/2 operationally down. Administratively up. Initiating investigation."
+        },
+        {
+          "timestamp": "2024-11-12T09:22:00Z",
+          "status": "investigating",
+          "note": "Customer Snabbköp Retail (Gold SLA) affected. 1hr response window. Assigned to Maria Bergström. Checking interface status remotely."
+        }
+      ],
+      "runbook_suggested": "RB-001",
+      "notes": "SCENARIO 1: Simple Interface Down. Workflow should: 1) Identify affected customer, 2) Check SLA requirements, 3) Suggest interface troubleshooting runbook, 4) Verify no related incidents."
+    },
+    {
+      "incident_id": "INC-2024-00116",
+      "created_at": "2024-11-12T10:30:00Z",
+      "resolved_at": null,
+      "status": "escalated",
+      "incident_type": "degradation",
+      "severity": "critical",
+      "equipment_id": "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+      "equipment_hostname": "malmo-rtr-edge01.philles.net",
+      "location_id": "LOC-MLM01",
+      "customer_impact": {
+        "customers_affected": ["CUST-10001", "CUST-10007"],
+        "services_down": [],
+        "estimated_users": 150
+      },
+      "fault_description": "Memory utilization 93% on Malmö edge router 01. Performance severely degraded. Västhamnen (PLATINUM customer) reporting slowness.",
+      "root_cause": "Chronic memory leak issue - 5th occurrence. See related incidents.",
+      "resolution": null,
+      "assigned_engineer": "Anders Nilsson",
+      "escalated": true,
+      "related_incidents": ["INC-2024-00001", "INC-2024-00034", "INC-2024-00067", "INC-2024-00102"],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T10:30:00Z",
+          "status": "open",
+          "note": "High memory alarm. 93% utilization. Same equipment as previous incidents."
+        },
+        {
+          "timestamp": "2024-11-12T10:35:00Z",
+          "status": "investigating",
+          "note": "CORRELATION DETECTED: This is the 5th occurrence of memory leak on this device. Previous incidents: INC-2024-00001, 00034, 00067, 00102. CHRONIC ISSUE."
+        },
+        {
+          "timestamp": "2024-11-12T10:40:00Z",
+          "status": "escalated",
+          "note": "PLATINUM CUSTOMER AFFECTED (Västhamnen). 15-minute SLA window. Immediate escalation required. Vendor TAC case needed. This issue MUST be permanently resolved - software upgrade or hardware replacement."
+        },
+        {
+          "timestamp": "2024-11-12T10:45:00Z",
+          "status": "escalated",
+          "note": "Cisco TAC case #CS00234567 opened. Severity 1. Emergency software upgrade being coordinated. Temporary reboot being planned."
+        }
+      ],
+      "runbook_suggested": "RB-009",
+      "notes": "SCENARIO 2: Chronic Issue Returns. Workflow should: 1) Detect pattern (5th occurrence), 2) Link all related incidents, 3) Flag as chronic requiring permanent solution, 4) Escalate immediately due to platinum SLA, 5) Recommend vendor escalation."
+    },
+    {
+      "incident_id": "INC-2024-00117",
+      "created_at": "2024-11-12T11:05:00Z",
+      "resolved_at": null,
+      "status": "investigating",
+      "incident_type": "outage",
+      "severity": "critical",
+      "equipment_id": "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+      "equipment_hostname": "sthlm-swt-agg01.philles.net",
+      "location_id": "LOC-STH01",
+      "customer_impact": {
+        "customers_affected": ["CUST-10001", "CUST-10002", "CUST-10003", "CUST-10004", "CUST-10005", "CUST-10007"],
+        "services_down": ["Multiple"],
+        "estimated_users": 2500
+      },
+      "fault_description": "Stockholm aggregation switch 01 complete failure. All downstream devices unreachable. Multiple customer services affected. Multiple secondary alarms received.",
+      "root_cause": null,
+      "resolution": null,
+      "assigned_engineer": "Lars Andersson",
+      "escalated": true,
+      "related_incidents": [],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T11:05:00Z",
+          "status": "open",
+          "note": "CRITICAL: Aggregation switch sthlm-swt-agg01 unreachable. Complete device failure."
+        },
+        {
+          "timestamp": "2024-11-12T11:06:00Z",
+          "status": "investigating",
+          "note": "CASCADE DETECTED: 47 secondary alarms received from downstream devices. Suppressing child alarms. Root cause: agg switch failure."
+        },
+        {
+          "timestamp": "2024-11-12T11:08:00Z",
+          "status": "investigating",
+          "note": "IMPACT ANALYSIS: 4 edge routers affected (gbg-rtr-edge01, malmo-rtr-edge01, vas-rtr-edge01, ore-rtr-edge01). Checking redundancy status."
+        },
+        {
+          "timestamp": "2024-11-12T11:10:00Z",
+          "status": "investigating",
+          "note": "Redundant path via sthlm-swt-agg02 active. Traffic failing over. Some packet loss during convergence. Multiple PLATINUM customers affected."
+        },
+        {
+          "timestamp": "2024-11-12T11:12:00Z",
+          "status": "escalated",
+          "note": "PRIMARY customers: Västhamnen, TechCorp, SvenskaFinancial (all PLATINUM). Field dispatch authorized. Lars Andersson responding. ETA 20 minutes."
+        }
+      ],
+      "runbook_suggested": "RB-005",
+      "notes": "SCENARIO 3: Cascading Failure. Workflow should: 1) Identify parent device failure, 2) Suppress child alarms (47 downstream), 3) Calculate customer impact via topology, 4) Verify redundancy status, 5) Multiple platinum customers = immediate escalation."
+    },
+    {
+      "incident_id": "INC-2024-00118",
+      "created_at": "2024-11-12T08:30:00Z",
+      "resolved_at": null,
+      "status": "investigating",
+      "incident_type": "customer-complaint",
+      "severity": "medium",
+      "equipment_id": "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e",
+      "equipment_hostname": "gbg-rbs-site31.philles.net",
+      "location_id": "LOC-GBG02",
+      "customer_impact": {
+        "customers_affected": ["CUST-10015"],
+        "services_down": [],
+        "estimated_users": 200
+      },
+      "fault_description": "Multiple customer complaints from Hisingen area. Residential customers report no mobile data. 3 complaints received within 15 minutes, all same geographic area.",
+      "root_cause": null,
+      "resolution": null,
+      "assigned_engineer": "Karin Svensson",
+      "escalated": false,
+      "related_incidents": ["INC-2024-00025", "INC-2024-00059", "INC-2024-00098"],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T08:30:00Z",
+          "status": "open",
+          "note": "Customer complaint: Residential customer in Hisingen reports no mobile data."
+        },
+        {
+          "timestamp": "2024-11-12T08:38:00Z",
+          "status": "open",
+          "note": "Second complaint: Another customer in same area. Same symptoms."
+        },
+        {
+          "timestamp": "2024-11-12T08:42:00Z",
+          "status": "investigating",
+          "note": "CORRELATION: Third complaint in 12 minutes. All from LOC-GBG02 area (Hisingen). Location-based pattern detected. Investigating RBS site 31."
+        },
+        {
+          "timestamp": "2024-11-12T08:45:00Z",
+          "status": "investigating",
+          "note": "RBS site 31 investigation: No active alarms from equipment. Checking connectivity to EPC. S1 interface status unknown."
+        },
+        {
+          "timestamp": "2024-11-12T08:50:00Z",
+          "status": "investigating",
+          "note": "HISTORICAL PATTERN: Site 31 has 3 previous power-related incidents (INC-2024-00025, 00059, 00098). Power issue suspected. Assigned to Karin Svensson for site visit."
+        }
+      ],
+      "runbook_suggested": "RB-006",
+      "notes": "SCENARIO 4: Customer Complaint Correlation. Workflow should: 1) Correlate multiple complaints by location, 2) Identify serving equipment (RBS site 31), 3) Find historical pattern (power issues), 4) Dispatch field engineer, 5) Retrieve site access information."
+    },
+    {
+      "incident_id": "INC-2024-00119",
+      "created_at": "2024-11-12T07:20:00Z",
+      "resolved_at": null,
+      "status": "waiting-parts",
+      "incident_type": "degradation",
+      "severity": "high",
+      "equipment_id": "eq-a3b4c5d6-e7f8-4a3b-0c1d-2e3f4a5b6c7d",
+      "equipment_hostname": "malmo-spo-tran01.philles.net",
+      "location_id": "LOC-MLM01",
+      "customer_impact": {
+        "customers_affected": ["CUST-10001", "CUST-10007"],
+        "services_down": [],
+        "estimated_users": 150
+      },
+      "fault_description": "Malmö transport node showing optical power degradation on multiple channels. Pre-FEC errors increasing. Fiber Ring 2 at risk.",
+      "root_cause": "Multiple optical transceivers degrading. Hardware aging. Microwave backup available but capacity limited.",
+      "resolution": null,
+      "assigned_engineer": "Anders Nilsson",
+      "escalated": true,
+      "related_incidents": ["INC-2024-00015", "INC-2024-00048", "INC-2024-00089"],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T07:20:00Z",
+          "status": "open",
+          "note": "Proactive alert: Optical power levels degrading on transport Ring 2. 3 channels showing pre-FEC errors."
+        },
+        {
+          "timestamp": "2024-11-12T07:30:00Z",
+          "status": "investigating",
+          "note": "TOPOLOGY ANALYSIS: Malmö transport node feeds malmo-rtr-edge01 and malmo-rtr-edge02. Failure would isolate entire Malmö region."
+        },
+        {
+          "timestamp": "2024-11-12T07:35:00Z",
+          "status": "investigating",
+          "note": "BACKUP PATH: Microwave link malmo-minilink-01 available BUT known to have weather sensitivity issues (see INC-2024-00015, 00048, 00089). Not reliable as sole path."
+        },
+        {
+          "timestamp": "2024-11-12T07:40:00Z",
+          "status": "escalated",
+          "note": "RISK ASSESSMENT: If fiber fails, microwave may not handle full load. Platinum customer Västhamnen at risk. Requesting emergency spare transceivers."
+        },
+        {
+          "timestamp": "2024-11-12T07:50:00Z",
+          "status": "waiting-parts",
+          "note": "Spare parts coordinator contacted. 4x optical transceivers being couriered from Stockholm. ETA 3 hours. Monitoring fiber quality in meantime."
+        }
+      ],
+      "runbook_suggested": "RB-010",
+      "notes": "SCENARIO 5: Complex Multi-Site Issue. Workflow should: 1) Analyze topology dependencies, 2) Evaluate backup path reliability (microwave has history), 3) Assess risk to critical customers, 4) Coordinate spare parts, 5) Plan preventive maintenance before failure."
+    },
+    {
+      "incident_id": "INC-2024-00120",
+      "created_at": "2024-11-12T06:00:00Z",
+      "resolved_at": null,
+      "status": "scheduled",
+      "incident_type": "alarm",
+      "severity": "medium",
+      "equipment_id": "eq-a7b8c9d0-e1f2-4a7b-4c5d-6e7f8a9b0c1d",
+      "equipment_hostname": "sthlm-dwdm-core01.philles.net",
+      "location_id": "LOC-STH01",
+      "customer_impact": {
+        "customers_affected": [],
+        "services_down": [],
+        "estimated_users": 0
+      },
+      "fault_description": "DWDM channel 7 optical power at lower threshold. Pre-FEC error rate increasing slowly. No service impact yet but trending toward failure.",
+      "root_cause": "Aging optical transceiver. Preventive replacement recommended before failure occurs.",
+      "resolution": null,
+      "assigned_engineer": "Lars Andersson",
+      "escalated": false,
+      "related_incidents": ["INC-2024-00011"],
+      "updates": [
+        {
+          "timestamp": "2024-11-12T06:00:00Z",
+          "status": "open",
+          "note": "Proactive monitoring alert: DWDM channel 7 power at -18dBm (threshold -20dBm). Trend analysis shows slow degradation."
+        },
+        {
+          "timestamp": "2024-11-12T06:15:00Z",
+          "status": "investigating",
+          "note": "HISTORICAL REFERENCE: Similar issue on channel 3 (INC-2024-00011) resolved with transceiver replacement. Same aging pattern."
+        },
+        {
+          "timestamp": "2024-11-12T06:30:00Z",
+          "status": "investigating",
+          "note": "IMPACT IF FAILURE: Channel 7 carries Gothenburg-Stockholm traffic. Redundant paths exist but reduced capacity. No immediate customer impact."
+        },
+        {
+          "timestamp": "2024-11-12T06:45:00Z",
+          "status": "scheduled",
+          "note": "PREVENTIVE ACTION: Scheduling transceiver replacement during next maintenance window (Saturday 02:00-06:00). Spare parts available. Customer notifications not required (maintenance window, redundant paths)."
+        }
+      ],
+      "runbook_suggested": "RB-010",
+      "notes": "SCENARIO 6: Preventive Maintenance. Workflow should: 1) Detect trending toward failure, 2) Reference similar historical incident, 3) Calculate impact if failure occurs, 4) Schedule preventive maintenance, 5) Verify spare parts availability, 6) Show value of proactive monitoring."
+    }
+  ]
+}

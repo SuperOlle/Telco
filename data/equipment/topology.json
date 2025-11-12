@@ -1,0 +1,273 @@
+{
+  "topology_version": "1.0",
+  "last_updated": "2024-11-12T10:00:00Z",
+  "relationships": [
+    {
+      "parent_device": "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+      "parent_hostname": "sthlm-rtr-core01.philles.net",
+      "child_devices": [
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-f6a7b8c9-d0e1-4f6a-3b4c-5d6e7f8a9b0c",
+        "eq-a7b8c9d0-e1f2-4a7b-4c5d-6e7f8a9b0c1d",
+        "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+        "eq-d4e5f6a7-b8c9-4d4e-1f2a-3b4c5d6e7f8a"
+      ],
+      "relationship_type": "logical",
+      "link_type": "mpls"
+    },
+    {
+      "parent_device": "eq-b2c3d4e5-f6a7-4b2c-9d0e-1f2a3b4c5d6e",
+      "parent_hostname": "sthlm-rtr-core02.philles.net",
+      "child_devices": [
+        "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+        "eq-f6a7b8c9-d0e1-4f6a-3b4c-5d6e7f8a9b0c",
+        "eq-a7b8c9d0-e1f2-4a7b-4c5d-6e7f8a9b0c1d",
+        "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+        "eq-d4e5f6a7-b8c9-4d4e-1f2a-3b4c5d6e7f8a"
+      ],
+      "relationship_type": "logical",
+      "link_type": "mpls"
+    },
+    {
+      "parent_device": "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+      "parent_hostname": "sthlm-swt-agg01.philles.net",
+      "child_devices": [
+        "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e",
+        "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+        "eq-b4c5d6e7-f8a9-4b4c-1d2e-3f4a5b6c7d8e",
+        "eq-d6e7f8a9-b0c1-4d6e-3f4a-5b6c7d8e9f0a"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-f6a7b8c9-d0e1-4f6a-3b4c-5d6e7f8a9b0c",
+      "parent_hostname": "sthlm-swt-agg02.philles.net",
+      "child_devices": [
+        "eq-c9d0e1f2-a3b4-4c9d-6e7f-8a9b0c1d2e3f",
+        "eq-f2a3b4c5-d6e7-4f2a-9b0c-1d2e3f4a5b6c"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-a7b8c9d0-e1f2-4a7b-4c5d-6e7f8a9b0c1d",
+      "parent_hostname": "sthlm-dwdm-core01.philles.net",
+      "child_devices": [
+        "eq-d0e1f2a3-b4c5-4d0e-7f8a-9b0c1d2e3f4a",
+        "eq-a3b4c5d6-e7f8-4a3b-0c1d-2e3f4a5b6c7d",
+        "eq-e3f4a5b6-c7d8-4e3f-0a1b-2c3d4e5f6a7b"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e",
+      "parent_hostname": "gbg-rtr-edge01.philles.net",
+      "child_devices": [
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c",
+        "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e",
+        "eq-c7d8e9f0-a1b2-4c7d-4e5f-6a7b8c9d0e1f"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-c9d0e1f2-a3b4-4c9d-6e7f-8a9b0c1d2e3f",
+      "parent_hostname": "gbg-rtr-edge02.philles.net",
+      "child_devices": [
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c",
+        "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e",
+        "eq-c7d8e9f0-a1b2-4c7d-4e5f-6a7b8c9d0e1f"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+      "parent_hostname": "malmo-rtr-edge01.philles.net",
+      "child_devices": [
+        "eq-a9b0c1d2-e3f4-4a9b-6c7d-8e9f0a1b2c3d",
+        "eq-c1d2e3f4-a5b6-4c1d-8e9f-0a1b2c3d4e5f",
+        "eq-d8e9f0a1-b2c3-4d8e-5f6a-7b8c9d0e1f2a"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-f2a3b4c5-d6e7-4f2a-9b0c-1d2e3f4a5b6c",
+      "parent_hostname": "malmo-rtr-edge02.philles.net",
+      "child_devices": [
+        "eq-a9b0c1d2-e3f4-4a9b-6c7d-8e9f0a1b2c3d",
+        "eq-c1d2e3f4-a5b6-4c1d-8e9f-0a1b2c3d4e5f",
+        "eq-d8e9f0a1-b2c3-4d8e-5f6a-7b8c9d0e1f2a"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-b4c5d6e7-f8a9-4b4c-1d2e-3f4a5b6c7d8e",
+      "parent_hostname": "vas-rtr-edge01.philles.net",
+      "child_devices": [
+        "eq-c5d6e7f8-a9b0-4c5d-2e3f-4a5b6c7d8e9f"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-d6e7f8a9-b0c1-4d6e-3f4a-5b6c7d8e9f0a",
+      "parent_hostname": "ore-rtr-edge01.philles.net",
+      "child_devices": [
+        "eq-e7f8a9b0-c1d2-4e7f-4a5b-6c7d8e9f0a1b"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-d0e1f2a3-b4c5-4d0e-7f8a-9b0c1d2e3f4a",
+      "parent_hostname": "gbg-spo-tran01.philles.net",
+      "child_devices": [
+        "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e",
+        "eq-c9d0e1f2-a3b4-4c9d-6e7f-8a9b0c1d2e3f",
+        "eq-f4a5b6c7-d8e9-4f4a-1b2c-3d4e5f6a7b8c"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-a3b4c5d6-e7f8-4a3b-0c1d-2e3f4a5b6c7d",
+      "parent_hostname": "malmo-spo-tran01.philles.net",
+      "child_devices": [
+        "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+        "eq-f2a3b4c5-d6e7-4f2a-9b0c-1d2e3f4a5b6c",
+        "eq-a5b6c7d8-e9f0-4a5b-2c3d-4e5f6a7b8c9d"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-c3d4e5f6-a7b8-4c3d-0e1f-2a3b4c5d6e7f",
+      "parent_hostname": "sthlm-epc-node01.philles.net",
+      "child_devices": [
+        "eq-f8a9b0c1-d2e3-4f8a-5b6c-7d8e9f0a1b2c",
+        "eq-a9b0c1d2-e3f4-4a9b-6c7d-8e9f0a1b2c3d",
+        "eq-b0c1d2e3-f4a5-4b0c-7d8e-9f0a1b2c3d4e"
+      ],
+      "relationship_type": "logical",
+      "link_type": "mpls"
+    },
+    {
+      "parent_device": "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+      "parent_hostname": "sthlm-swt-agg01.philles.net",
+      "child_devices": [
+        "eq-b6c7d8e9-f0a1-4b6c-3d4e-5f6a7b8c9d0e"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-d0e1f2a3-b4c5-4d0e-7f8a-9b0c1d2e3f4a",
+      "parent_hostname": "gbg-spo-tran01.philles.net",
+      "child_devices": [
+        "eq-c7d8e9f0-a1b2-4c7d-4e5f-6a7b8c9d0e1f"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-a3b4c5d6-e7f8-4a3b-0c1d-2e3f4a5b6c7d",
+      "parent_hostname": "malmo-spo-tran01.philles.net",
+      "child_devices": [
+        "eq-d8e9f0a1-b2c3-4d8e-5f6a-7b8c9d0e1f2a"
+      ],
+      "relationship_type": "physical",
+      "link_type": "fiber"
+    },
+    {
+      "parent_device": "eq-d2e3f4a5-b6c7-4d2e-9f0a-1b2c3d4e5f6a",
+      "parent_hostname": "sthlm-cpe-kista01.philles.net",
+      "child_devices": [],
+      "relationship_type": "service",
+      "link_type": "mpls"
+    }
+  ],
+  "redundancy_groups": [
+    {
+      "group_id": "rg-001",
+      "group_name": "Stockholm Core Redundancy",
+      "primary": "eq-a1b2c3d4-e5f6-4a1b-8c9d-0e1f2a3b4c5d",
+      "secondary": "eq-b2c3d4e5-f6a7-4b2c-9d0e-1f2a3b4c5d6e",
+      "failover_mode": "automatic",
+      "protocol": "VRRP"
+    },
+    {
+      "group_id": "rg-002",
+      "group_name": "Stockholm Aggregation Redundancy",
+      "primary": "eq-e5f6a7b8-c9d0-4e5f-2a3b-4c5d6e7f8a9b",
+      "secondary": "eq-f6a7b8c9-d0e1-4f6a-3b4c-5d6e7f8a9b0c",
+      "failover_mode": "automatic",
+      "protocol": "vPC"
+    },
+    {
+      "group_id": "rg-003",
+      "group_name": "Gothenburg Edge Redundancy",
+      "primary": "eq-b8c9d0e1-f2a3-4b8c-5d6e-7f8a9b0c1d2e",
+      "secondary": "eq-c9d0e1f2-a3b4-4c9d-6e7f-8a9b0c1d2e3f",
+      "failover_mode": "automatic",
+      "protocol": "HSRP"
+    },
+    {
+      "group_id": "rg-004",
+      "group_name": "Malmö Edge Redundancy",
+      "primary": "eq-e1f2a3b4-c5d6-4e1f-8a9b-0c1d2e3f4a5b",
+      "secondary": "eq-f2a3b4c5-d6e7-4f2a-9b0c-1d2e3f4a5b6c",
+      "failover_mode": "automatic",
+      "protocol": "HSRP"
+    },
+    {
+      "group_id": "rg-005",
+      "group_name": "Stockholm Transport Redundancy",
+      "primary": "eq-a7b8c9d0-e1f2-4a7b-4c5d-6e7f8a9b0c1d",
+      "secondary": "eq-e3f4a5b6-c7d8-4e3f-0a1b-2c3d4e5f6a7b",
+      "failover_mode": "manual",
+      "protocol": "fiber-primary-microwave-backup"
+    },
+    {
+      "group_id": "rg-006",
+      "group_name": "Gothenburg Transport Redundancy",
+      "primary": "eq-d0e1f2a3-b4c5-4d0e-7f8a-9b0c1d2e3f4a",
+      "secondary": "eq-f4a5b6c7-d8e9-4f4a-1b2c-3d4e5f6a7b8c",
+      "failover_mode": "manual",
+      "protocol": "fiber-primary-microwave-backup"
+    },
+    {
+      "group_id": "rg-007",
+      "group_name": "Malmö Transport Redundancy",
+      "primary": "eq-a3b4c5d6-e7f8-4a3b-0c1d-2e3f4a5b6c7d",
+      "secondary": "eq-a5b6c7d8-e9f0-4a5b-2c3d-4e5f6a7b8c9d",
+      "failover_mode": "manual",
+      "protocol": "fiber-primary-microwave-backup"
+    }
+  ],
+  "topology_notes": {
+    "design_principles": [
+      "Core routers provide full redundancy with automatic failover",
+      "Regional POPs have dual-homed connectivity to core via transport rings",
+      "Edge routers provide N+1 redundancy at each site",
+      "RBS sites have single uplink (cost optimization)",
+      "Customer CPE has dual-homing for Platinum/Gold SLA",
+      "Microwave links provide backup for fiber paths"
+    ],
+    "single_points_of_failure": [
+      "RBS sites have no redundancy (acceptable risk for cost)",
+      "Västerås and Örebro edge nodes have single router (regional coverage)",
+      "Microwave links are weather-sensitive"
+    ],
+    "cascade_scenarios": [
+      "Core router failure affects all downstream edge routers",
+      "Transport node failure isolates entire regional POP",
+      "Aggregation switch failure affects multiple edge devices",
+      "EPC failure impacts all RBS connectivity (data services)"
+    ]
+  }
+}

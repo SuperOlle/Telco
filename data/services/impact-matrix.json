@@ -1,0 +1,253 @@
+{
+  "impact_matrix_version": "1.0",
+  "last_updated": "2024-11-12T10:00:00Z",
+  "impact_rules": [
+    {
+      "equipment_type": "router",
+      "equipment_role": "core",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "All services routed through this core router",
+          "customer_count": "Calculated from topology - potentially all customers",
+          "estimated_downtime": "Depends on redundancy - 0 seconds if failover works, up to 4 hours for hardware replacement",
+          "business_impact": "Critical - National backbone affected"
+        },
+        "cascade": {
+          "downstream_equipment": "All edge routers, aggregation switches, customer CPE",
+          "secondary_alarms": "Interface down alarms on all downstream devices, BGP session failures, OSPF adjacency down",
+          "alarm_suppression": "Suppress child device alarms when parent core router is confirmed down"
+        },
+        "sla_impact": {
+          "platinum_customers": "Immediate breach if downtime >15 minutes",
+          "gold_customers": "SLA breach if downtime >1 hour",
+          "estimated_penalty": "Up to 500,000 SEK per hour for multiple platinum customers"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Active-active with VRRP/HSRP",
+        "failover_time": "Sub-second",
+        "manual_intervention_required": "Only if both core routers fail simultaneously"
+      }
+    },
+    {
+      "equipment_type": "router",
+      "equipment_role": "edge",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "Services through this specific edge router only",
+          "customer_count": "5-20 customers depending on location",
+          "estimated_downtime": "0 seconds if redundant path exists, 2-4 hours for hardware replacement",
+          "business_impact": "High - Regional connectivity affected"
+        },
+        "cascade": {
+          "downstream_equipment": "Customer CPE devices, access switches in that region",
+          "secondary_alarms": "Customer CPE unreachable, BGP sessions down, OSPF neighbor loss",
+          "alarm_suppression": "Suppress CPE alarms when edge router confirmed down"
+        },
+        "sla_impact": {
+          "platinum_customers": "If affected, immediate escalation required",
+          "gold_customers": "SLA breach possible if downtime >1 hour",
+          "estimated_penalty": "10,000-50,000 SEK per hour per affected platinum customer"
+        }
+      },
+      "mitigation": {
+        "redundancy": "N+1 redundancy at each POP",
+        "failover_time": "5-30 seconds depending on routing protocol convergence",
+        "manual_intervention_required": "May need to adjust routing for optimal path"
+      }
+    },
+    {
+      "equipment_type": "switch",
+      "equipment_role": "aggregation",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "All services aggregated through this switch",
+          "customer_count": "10-50 depending on network design",
+          "estimated_downtime": "0 seconds if vPC peer active, 2-4 hours for hardware replacement",
+          "business_impact": "High - Multiple edge routers affected"
+        },
+        "cascade": {
+          "downstream_equipment": "Multiple edge routers lose connectivity",
+          "secondary_alarms": "Port down alarms on connected devices, LACP failures, spanning-tree reconvergence",
+          "alarm_suppression": "Suppress edge router alarms if aggregation switch confirmed down"
+        },
+        "sla_impact": {
+          "platinum_customers": "Multiple customers likely affected",
+          "gold_customers": "High probability of SLA breach",
+          "estimated_penalty": "50,000-200,000 SEK per hour for multiple customers"
+        }
+      },
+      "mitigation": {
+        "redundancy": "vPC pair configuration",
+        "failover_time": "Sub-second with vPC",
+        "manual_intervention_required": "Minimal if redundancy working"
+      }
+    },
+    {
+      "equipment_type": "epc",
+      "equipment_role": "mobile-core",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "All mobile data services",
+          "customer_count": "All mobile customers - potentially thousands",
+          "estimated_downtime": "Depends on redundancy - 30 seconds to 6 hours",
+          "business_impact": "Critical - Complete mobile network failure"
+        },
+        "cascade": {
+          "downstream_equipment": "All RBS sites lose data connectivity",
+          "secondary_alarms": "RBS alarms for S1 interface down, mobile sessions dropped, attach failures",
+          "alarm_suppression": "Suppress all RBS data alarms when EPC is confirmed down"
+        },
+        "sla_impact": {
+          "platinum_customers": "Not typically on mobile for mission-critical",
+          "gold_customers": "Mobile customers will experience outage",
+          "estimated_penalty": "Reputation damage, customer churn risk"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Should have geographic redundancy (not in demo)",
+        "failover_time": "Automatic session migration if redundant EPC exists",
+        "manual_intervention_required": "Vendor escalation required for EPC failures"
+      }
+    },
+    {
+      "equipment_type": "rbs",
+      "equipment_role": "radio-access",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "Mobile services in specific geographic cell",
+          "customer_count": "50-500 depending on cell density",
+          "estimated_downtime": "4-24 hours depending on access and issue",
+          "business_impact": "Medium - Localized coverage gap"
+        },
+        "cascade": {
+          "downstream_equipment": "None - leaf node in topology",
+          "secondary_alarms": "Adjacent cells may see increased load",
+          "alarm_suppression": "No suppression needed - single point of failure"
+        },
+        "sla_impact": {
+          "platinum_customers": "Unlikely to impact enterprise customers",
+          "gold_customers": "May impact mobile workforce",
+          "estimated_penalty": "Minimal - best effort mobile service"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Adjacent cell overlap provides partial coverage",
+        "failover_time": "Not applicable - geographic coverage",
+        "manual_intervention_required": "Site visit required for most RBS issues"
+      }
+    },
+    {
+      "equipment_type": "transport",
+      "equipment_role": "fiber-transport",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "All services using this transport link",
+          "customer_count": "Entire region if primary transport fails",
+          "estimated_downtime": "0 seconds if backup path exists, 4-48 hours for fiber repair",
+          "business_impact": "Critical - Regional isolation if no backup"
+        },
+        "cascade": {
+          "downstream_equipment": "All equipment at downstream site becomes isolated",
+          "secondary_alarms": "Complete loss of contact with downstream site equipment",
+          "alarm_suppression": "Suppress all alarms from isolated site"
+        },
+        "sla_impact": {
+          "platinum_customers": "Multiple customers affected if no redundancy",
+          "gold_customers": "All regional customers impacted",
+          "estimated_penalty": "100,000-500,000 SEK per hour without backup path"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Dual-homed sites with diverse fiber paths",
+        "failover_time": "10-60 seconds for routing convergence",
+        "manual_intervention_required": "Coordinate fiber repair with vendor"
+      }
+    },
+    {
+      "equipment_type": "transport",
+      "equipment_role": "microwave-transport",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "Typically backup path, may impact capacity",
+          "customer_count": "Depends on current traffic distribution",
+          "estimated_downtime": "0 seconds if fiber path active, 1-4 hours for microwave repair",
+          "business_impact": "Low to Medium - Reduced redundancy"
+        },
+        "cascade": {
+          "downstream_equipment": "None if primary fiber path active",
+          "secondary_alarms": "Link down alarms, capacity warnings",
+          "alarm_suppression": "None unless microwave is primary path"
+        },
+        "sla_impact": {
+          "platinum_customers": "No immediate impact if fiber operational",
+          "gold_customers": "No immediate impact",
+          "estimated_penalty": "None unless fiber also fails"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Fiber is primary, microwave is backup",
+        "failover_time": "Already on fiber if microwave fails",
+        "manual_intervention_required": "Site visit for microwave repair, weather-dependent"
+      }
+    },
+    {
+      "equipment_type": "cpe",
+      "equipment_role": "customer-premise",
+      "failure_impact": {
+        "immediate": {
+          "services_affected": "Single customer only",
+          "customer_count": "1 customer",
+          "estimated_downtime": "2-4 hours for replacement if spare available",
+          "business_impact": "Depends on customer SLA tier"
+        },
+        "cascade": {
+          "downstream_equipment": "Customer's internal network",
+          "secondary_alarms": "Customer may report application failures",
+          "alarm_suppression": "None - isolated to single customer"
+        },
+        "sla_impact": {
+          "platinum_customers": "Immediate escalation, 15-minute response required",
+          "gold_customers": "1-hour response required",
+          "estimated_penalty": "Per customer SLA - 10,000-50,000 SEK per hour"
+        }
+      },
+      "mitigation": {
+        "redundancy": "Dual CPE for platinum customers",
+        "failover_time": "Sub-second with redundant CPE",
+        "manual_intervention_required": "Dispatch for hardware replacement"
+      }
+    }
+  ],
+  "correlation_guidelines": {
+    "parent_child_correlation": "Always suppress child alarms when parent device is confirmed down. Parent failure explains child symptoms.",
+    "timing_windows": "Alarms within 5 minutes of parent failure are likely related. Alarms >30 minutes later may be independent.",
+    "geographic_correlation": "Multiple alarms from same location within 10 minutes suggest site-wide issue (power, access link).",
+    "service_impact_priority": "Prioritize incidents affecting platinum customers, then gold, then silver, then bronze.",
+    "chronic_issue_detection": "3+ similar incidents on same equipment within 180 days = chronic issue requiring vendor escalation."
+  },
+  "escalation_triggers": {
+    "immediate_escalation": [
+      "Any platinum customer affected >15 minutes",
+      "Core router failure without automatic failover",
+      "EPC failure affecting all mobile services",
+      "Security incident detected"
+    ],
+    "1_hour_escalation": [
+      "Gold customer affected without resolution path",
+      "Multiple customers affected by single incident",
+      "Transport failure without backup path"
+    ],
+    "4_hour_escalation": [
+      "Silver customer affected without progress",
+      "Chronic issue recurrence (3rd occurrence)",
+      "Equipment replacement required but no spare available"
+    ],
+    "vendor_escalation": [
+      "Hardware failure requiring RMA",
+      "Software bug requiring patch",
+      "Chronic issue not resolved by standard procedures",
+      "Critical security vulnerability"
+    ]
+  }
+}
